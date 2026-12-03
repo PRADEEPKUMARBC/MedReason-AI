@@ -1,0 +1,16 @@
+{
+  "age": 45,
+  "sex": "M",
+  "chief_complaint": "Fever and cough for 5 days",
+  "symptoms": ["fever", "cough", "dyspnea"],
+  "vital_signs": {
+    "temperature": 39.2,
+    "blood_pressure": "130/85",
+    "heart_rate": 102
+  },
+  "labs": {
+    "WBC": 14.2,
+    "CRP": 8.5
+  },
+  "allergies": []
+}

@@ -4,7 +4,7 @@ An AI-assisted Medical Decision Support System designed to explore clinical info
 
 **Project Status:** Development / Testing  
 **Version:** 1.0.0  
-**License:** Apache License 2.0 (if the repository includes the corresponding LICENSE file)
+**License:** Not verified; no license claim should be made until a LICENSE file is present.
 
 ---
 
@@ -169,6 +169,37 @@ python -m pytest tests/test_forge.py -v
 python -m pytest tests/test_blueprint.py -v
 ```
 
+## Verified Windows Commands
+
+Python 3.11 setup in PowerShell or Git Bash:
+
+```powershell
+py -3.11 -m venv .venv311
+.\.venv311\Scripts\python.exe -m pip install --upgrade pip
+.\.venv311\Scripts\python.exe -m pip install -r requirements-dev.txt
+.\.venv311\Scripts\python.exe -m pytest tests/ -v
+```
+
+Git Bash equivalent:
+
+```bash
+py -3.11 -m venv .venv311
+source .venv311/Scripts/activate
+python -m pip install --upgrade pip
+python -m pip install -r requirements-dev.txt
+python -m pytest tests/ -v
+```
+
+API:
+
+```bash
+python -m uvicorn src.api.app:app --host 127.0.0.1 --port 8000
+curl.exe http://127.0.0.1:8000/health
+curl.exe -X POST http://127.0.0.1:8000/diagnose \
+  -H "Content-Type: application/json" \
+  --data-binary "@examples/sample_patient.json"
+```
+
 Generate a test coverage report (requires pytest-cov):
 
 ```bash
@@ -223,6 +254,24 @@ No clinical performance or safety claims should be inferred until these evaluati
 - Add monitoring and reproducible evaluation.
 - Containerize the application with Docker.
 
+## 🖥️ Next.js Frontend
+
+The professional frontend is located in [`frontend/`](frontend/).
+
+Start it in a separate terminal:
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+Frontend: `http://localhost:3000`
+
+Backend: `http://127.0.0.1:8000`
+
+The frontend uses Next.js server-side Route Handlers to proxy backend requests and accurately shows unavailable-model states. It does not fabricate diagnoses.
+
 ## 🤝 Contributing
 
 Contributions, bug reports, and suggestions are welcome.
@@ -234,9 +283,7 @@ Contributions, bug reports, and suggestions are welcome.
 
 ## 📄 License
 
-This project is intended to use the Apache License 2.0.
-
-See the `LICENSE` file for the complete license terms. Make sure the file is present in the repository before claiming that the project is licensed under Apache 2.0.
+No license is currently verified for this repository.
 
 ---
 

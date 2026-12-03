@@ -12,7 +12,7 @@ from transformers import GPT2Tokenizer, AutoModelForCausalLM
 
 def test_inference():
 
-    print("\n🧪 Testing medical reasoning model inference...")
+    print("\nTesting medical reasoning model inference...")
 
     # -------------------------------------------------
     # 1. Locate project and model
@@ -173,10 +173,10 @@ Clinical Assessment:
 
     print("==================================")
 
-    print("\n✅ Inference test completed.")
+    print("\nInference test completed.")
 
     print(
-        "\n⚠️ Research prototype only. "
+        "\nResearch prototype only. "
         "Not validated for clinical diagnosis or treatment."
     )
 
@@ -192,5 +192,5 @@ if __name__ == "__main__":
         result = test_inference()
 
     except Exception as error:
-        print(f"\n❌ Inference failed: {error}")
+        print(f"\nInference failed: {error}")
         raise

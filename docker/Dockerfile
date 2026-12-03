@@ -17,7 +17,7 @@ COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
 # Copy project code
-COPY . .
+COPY src ./src
 
 # Create directories
 RUN mkdir -p data/raw data/processed data/synthetic models/final outputs/logs

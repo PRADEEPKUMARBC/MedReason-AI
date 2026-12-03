@@ -25,6 +25,10 @@ def format_example(example):
     ]
 
     label = int(example["label"])
+    if label < 0 or label >= len(options):
+        raise ValueError(f"Invalid MedQA label: {label}")
+    if any(not str(option).strip() for option in options):
+        raise ValueError("MedQA example contains an empty option")
     answer = options[label]
 
     formatted = f"""Question: {question}

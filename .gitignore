@@ -45,6 +45,15 @@ outputs/logs/
 
 # Environment variables
 .env
+venv/
+.venv*/
+__pycache__/
+*.pyc
+.pytest_cache/
+.coverage
+models/checkpoints/*
+models/final/*
+outputs/results/*
 .env.local
 
 # OS

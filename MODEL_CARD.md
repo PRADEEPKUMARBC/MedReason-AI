@@ -4,11 +4,11 @@
 
 ### Model Description
 - **Model Type:** Causal Language Model (fine-tuned for medical reasoning)
-- **Base Model:** GPT-2 (for testing) / Mistral-7B-Instruct (for production)
-- **Fine-tuning Data:** MedQA (5,000 examples) + Synthetic patient cases (100 examples)
+- **Base Model:** GPT-2
+- **Fine-tuning Data:** Intended MedQA plus synthetic cases; no fine-tuning completed and no synthetic data used as verified clinical evidence
 - **Training Date:** 2024
-- **Model Size:** 124M parameters (GPT-2) / 7B parameters (Mistral)
-- **License:** Apache 2.0
+- **Model Size:** GPT-2 small is approximately 124M parameters
+- **License:** Repository license status is unverified
 
 ## Intended Use
 
@@ -26,9 +26,9 @@
 ## Model Performance
 
 ### Benchmarks
-- **Test Set Accuracy:** ~70% (on first 100 test examples)
-- **Safety Compliance:** 95%+ (passes critical safety rules)
-- **Reasoning Completeness:** ~80% (includes evidence and differential)
+- **Test Set Accuracy:** NOT EVALUATED
+- **Safety Compliance:** NOT MEASURED; only unit-tested rule patterns are implemented
+- **Reasoning Completeness:** NOT EVALUATED
 
 ### Evaluation Metrics
 - Accuracy on medical multiple-choice questions
@@ -42,7 +42,7 @@
 - Primarily trained on English-language medical data
 - Limited representation of rare diseases
 - Synthetic data may not reflect all real-world scenarios
-- Small training set (5,100 examples) compared to production systems
+- No completed training corpus performance has been measured
 
 ### Clinical Limitations
 - Cannot replace clinical judgment of qualified physicians
@@ -51,9 +51,9 @@
 - May have biases from training data
 
 ### Technical Limitations
-- Inference latency: ~500ms per diagnosis
-- Requires GPU for optimal performance
-- Model size: 124MB (GPT-2) or 13GB (Mistral)
+- Inference latency: NOT MEASURED
+- CPU-only execution is expected to be constrained
+- Final model artifacts are not present
 
 ## Fairness and Bias
 

@@ -3,14 +3,14 @@ version: '3.8'
 services:
   api:
     build:
-      context: .
+      context: ..
       dockerfile: docker/Dockerfile
     ports:
       - "8000:8000"
     volumes:
-      - ./data:/app/data
-      - ./models:/app/models
-      - ./outputs:/app/outputs
+      - ../data:/app/data
+      - ../models:/app/models
+      - ../outputs:/app/outputs
     environment:
       - HF_TOKEN=${HF_TOKEN}
       - LOG_LEVEL=INFO

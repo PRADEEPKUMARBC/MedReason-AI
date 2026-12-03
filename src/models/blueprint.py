@@ -70,7 +70,7 @@ class ClinicalBlueprint:
         valid_levels = ("low confidence", "medium confidence", "high confidence")
         has_named_level = any(level in text for level in valid_levels)
         import re
-        has_percentage = re.search(r"\b(?:[0-9]|[1-9][0-9]|100)%\b", text) is not None
+        has_percentage = re.search(r"\b(?:[0-9]|[1-9][0-9]|100)%", text) is not None
         if not has_named_level and not has_percentage:
             return False, "No explicit confidence level detected"
         if "contradictory" in text or ("only diagnosis" in text and "differential" not in text):
