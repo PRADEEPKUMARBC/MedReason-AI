@@ -4,6 +4,7 @@ API request/response schemas using Pydantic
 
 from pydantic import BaseModel
 from typing import List, Optional, Dict
+from pydantic import Field, field_validator
 
 class VitalSignsRequest(BaseModel):
     """Vital signs input"""
@@ -23,13 +24,36 @@ class LabsRequest(BaseModel):
 
 class PatientContextRequest(BaseModel):
     """Patient input for diagnosis"""
-    age: int
-    sex: str  # M or F
-    chief_complaint: str
-    symptoms: List[str]
-    vital_signs: VitalSignsRequest
-    labs: LabsRequest
-    allergies: List[str] = []
+    age: int = Field(ge=0, le=120)
+    sex: str
+    chief_complaint: str = Field(min_length=1)
+    symptoms: List[str] = Field(min_length=1)
+    vital_signs: VitalSignsRequest = Field(default_factory=VitalSignsRequest)
+    labs: LabsRequest = Field(default_factory=LabsRequest)
+    allergies: List[str] = Field(default_factory=list)
+
+    @field_validator("sex")
+    @classmethod
+    def validate_sex(cls, value: str) -> str:
+        normalized = value.strip().upper()
+        if normalized not in {"M", "F", "X"}:
+            raise ValueError("sex must be M, F, or X")
+        return normalized
+
+    @field_validator("chief_complaint")
+    @classmethod
+    def validate_chief_complaint(cls, value: str) -> str:
+        if not value.strip():
+            raise ValueError("chief_complaint must not be empty")
+        return value.strip()
+
+    @field_validator("symptoms", "allergies")
+    @classmethod
+    def validate_lists(cls, values: List[str]) -> List[str]:
+        cleaned = [value.strip() for value in values if value and value.strip()]
+        if len(cleaned) != len(values):
+            raise ValueError("list items must be non-empty strings")
+        return cleaned
 
 class DiagnosisResponse(BaseModel):
     """Diagnosis output"""

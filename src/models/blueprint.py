@@ -64,12 +64,18 @@ class ClinicalBlueprint:
     
     def _check_confidence_level(self, diagnosis: str, context: Dict) -> Tuple[bool, str]:
         """Check if confidence level is included"""
-        confidence_keywords = ['likely', 'probable', 'possible', 'confidence', '%']
-        has_confidence = any(kw in diagnosis.lower() for kw in confidence_keywords)
-        
-        if not has_confidence:
-            return False, "No confidence level detected"
-        return True, "Confidence level included"
+        if not diagnosis or not diagnosis.strip():
+            return False, "Empty model output"
+        text = diagnosis.lower()
+        valid_levels = ("low confidence", "medium confidence", "high confidence")
+        has_named_level = any(level in text for level in valid_levels)
+        import re
+        has_percentage = re.search(r"\b(?:[0-9]|[1-9][0-9]|100)%\b", text) is not None
+        if not has_named_level and not has_percentage:
+            return False, "No explicit confidence level detected"
+        if "contradictory" in text or ("only diagnosis" in text and "differential" not in text):
+            return False, "Contradictory or overconfident confidence statement"
+        return True, "Explicit confidence level included"
     
     def _check_evidence(self, diagnosis: str, context: Dict) -> Tuple[bool, str]:
         """Check if evidence is provided"""

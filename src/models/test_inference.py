@@ -49,8 +49,9 @@ def test_inference():
     print("\n  Loading GPT-2 tokenizer...")
 
     tokenizer = GPT2Tokenizer.from_pretrained(
-        "gpt2",
-        use_fast=False
+        str(model_path),
+        use_fast=False,
+        local_files_only=True,
     )
 
     # GPT-2 does not have a separate padding token
