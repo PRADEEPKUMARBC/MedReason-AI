@@ -1,6 +1,6 @@
 # Frontend Test Report
 
-Report date: 2026-12-03
+Report date: 2026-12-04
 
 ## Environment
 
@@ -81,4 +81,3 @@ Result: 13 passed, 0 failed.
 
 - Automated mobile viewport visual testing was not performed.
 - A visual browser screenshot test was not performed.
-- `.venv311` regression tests remain blocked until dependencies are installed in that environment.

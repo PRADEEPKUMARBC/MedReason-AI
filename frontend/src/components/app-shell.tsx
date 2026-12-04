@@ -9,6 +9,8 @@ import {
   Gauge,
   HeartPulse,
   Menu,
+  MessageCircle,
+  Pill,
   Stethoscope,
   X,
 } from "lucide-react";
@@ -16,6 +18,8 @@ import { useState, type ReactNode } from "react";
 
 const navigation = [
   { href: "/", label: "Dashboard", icon: Gauge },
+  { href: "/assistant", label: "AI Healthcare Assistant", icon: MessageCircle },
+  { href: "/medicine", label: "Medicine Information", icon: Pill },
   { href: "/assessment", label: "Clinical Assessment", icon: Stethoscope },
   { href: "/model-info", label: "Model Information", icon: HeartPulse },
   { href: "/health", label: "System Health", icon: Activity },

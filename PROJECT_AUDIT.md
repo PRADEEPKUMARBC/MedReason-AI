@@ -21,6 +21,7 @@ Audit date: 2026-12-03
 - `src/models/test_inference.py`: local fine-tuned model loading and generation.
 - `src/api/`: FastAPI app, Pydantic schemas, and routes.
 - `src/evaluation/evaluator.py`: experimental test-set evaluation framework.
+- `src/agents/`: retrieval-only healthcare education agent, intent classifier, safety, and medicine entries.
 - `data/raw/medqa`: local Hugging Face MedQA dataset.
 - `data/processed`: text and JSON training artifacts.
 

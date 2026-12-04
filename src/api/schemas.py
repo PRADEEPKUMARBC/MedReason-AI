@@ -2,7 +2,7 @@
 API request/response schemas using Pydantic
 """
 
-from pydantic import BaseModel
+from pydantic import BaseModel, ConfigDict
 from typing import List, Optional, Dict
 from pydantic import Field, field_validator
 
@@ -67,6 +67,8 @@ class DiagnosisResponse(BaseModel):
 
 class HealthResponse(BaseModel):
     """Health check response"""
+    model_config = ConfigDict(protected_namespaces=())
+
     status: str
     model_loaded: bool
     version: str

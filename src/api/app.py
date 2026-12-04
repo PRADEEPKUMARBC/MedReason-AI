@@ -7,6 +7,7 @@ import os
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from src.api import routes
+from src.api.agent_routes import router as agent_router
 
 # Create app
 app = FastAPI(
@@ -22,7 +23,7 @@ app.add_middleware(
         origin.strip()
         for origin in os.getenv(
             "ALLOWED_ORIGINS",
-            "http://localhost:8000,http://127.0.0.1:8000",
+            "http://localhost:3000,http://127.0.0.1:3000,http://localhost:8000,http://127.0.0.1:8000",
         ).split(",")
         if origin.strip()
     ],
@@ -33,6 +34,7 @@ app.add_middleware(
 
 # Include routes
 app.include_router(routes.router)
+app.include_router(agent_router)
 
 @app.get("/")
 async def root():

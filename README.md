@@ -27,6 +27,10 @@ It is intended as a research and educational prototype, not a replacement for qu
 - Basic safety and confidence validation.
 - Automated tests using Pytest.
 - FastAPI application foundation.
+- Next.js 16 clinical research dashboard.
+- Retrieval-only AI Healthcare Assistant with intent and emergency safety checks.
+- Educational medicine lookup for supported local entries.
+- Verified system-health, model-registry, dataset, and API integration pages.
 
 ### Planned / In Development
 - GPT-2 fine-tuning for medical question answering.
@@ -51,6 +55,7 @@ It is intended as a research and educational prototype, not a replacement for qu
 | API | FastAPI |
 | API Server | Uvicorn |
 | Testing | Pytest |
+| Frontend | Next.js, React, TypeScript, Tailwind CSS |
 | Evidence Retrieval | PMC / RAG (planned) |
 | Deployment | Docker (planned) |
 

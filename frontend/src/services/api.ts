@@ -5,6 +5,11 @@ import type {
   HealthResponse,
   ModelInfo,
   PatientContextRequest,
+  AgentChatRequest,
+  AgentChatResponse,
+  AgentHealthResponse,
+  MedicineInfoRequest,
+  MedicineInfoResponse,
 } from "@/types/api";
 
 async function request<T>(
@@ -70,6 +75,24 @@ export function getModelInfo() {
 
 export function submitDiagnosis(payload: PatientContextRequest) {
   return request<DiagnosisResponse>("/diagnose", {
+    method: "POST",
+    body: JSON.stringify(payload),
+  });
+}
+
+export function submitAgentChat(payload: AgentChatRequest) {
+  return request<AgentChatResponse>("/healthcare-agent/chat", {
+    method: "POST",
+    body: JSON.stringify(payload),
+  });
+}
+
+export function getAgentHealth() {
+  return request<AgentHealthResponse>("/healthcare-agent/health");
+}
+
+export function getMedicineInfo(payload: MedicineInfoRequest) {
+  return request<MedicineInfoResponse>("/healthcare-agent/medicine-info", {
     method: "POST",
     body: JSON.stringify(payload),
   });

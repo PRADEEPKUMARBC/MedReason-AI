@@ -1,6 +1,6 @@
 # Test Report
 
-Report date: 2026-12-03
+Report date: 2026-12-04
 
 ## Environment
 
@@ -14,13 +14,20 @@ Report date: 2026-12-03
 
 ## Full Unit/API Suite
 
-Command:
+Command executed after agent implementation:
 
 ```bash
-py -m pytest tests/ -v
+.venv311/Scripts/python.exe -m pytest tests/ -v
 ```
 
-Result: **13 passed, 0 failed, 0 skipped**.
+Result: **20 passed, 0 failed, 0 skipped**.
+
+Frontend checks:
+
+- `npm run lint`: passed
+- `npm run typecheck`: passed
+- `npm run build`: passed
+- Production build generated 18 routes, including `/assistant`, `/medicine`, and agent Route Handlers.
 
 Coverage command:
 
@@ -59,6 +66,15 @@ FastAPI started with Uvicorn on `127.0.0.1:8000`.
 - Invalid age and empty-symptom requests: HTTP 422
 
 No `/diagnose` fabricated diagnosis was returned.
+
+## Healthcare Agent Runtime Verification
+
+- `GET /healthcare-agent/health`: agent status `limited`, retrieval available, model unavailable.
+- `POST /healthcare-agent/chat` for hypertension: HTTP 200, verified local WHO and NHS source metadata.
+- `POST /healthcare-agent/medicine-info` for paracetamol: HTTP 200, educational result with no dosing and official source links.
+- Emergency chat: 200 response with emergency assistance guidance.
+- Unknown chat: 200 unsupported response with no unverified answer.
+- Next.js `/api/healthcare-agent/health` and `/api/healthcare-agent/chat` route handlers returned backend data.
 
 ## Training Smoke Test
 

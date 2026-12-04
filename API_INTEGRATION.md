@@ -9,6 +9,9 @@ The frontend communicates with FastAPI through server-side Next.js Route Handler
 | `/api/health` | `/health` | GET |
 | `/api/model-info` | `/model-info` | GET |
 | `/api/diagnose` | `/diagnose` | POST |
+| `/api/healthcare-agent/health` | `/healthcare-agent/health` | GET |
+| `/api/healthcare-agent/chat` | `/healthcare-agent/chat` | POST |
+| `/api/healthcare-agent/medicine-info` | `/healthcare-agent/medicine-info` | POST |
 
 ## Health
 
@@ -43,3 +46,15 @@ Unsupported fields such as clinical notes are not sent.
 - HTTP 500: backend inference failure
 
 No error state is converted into a successful diagnosis.
+
+## Live Verification
+
+The FastAPI backend responded on `127.0.0.1:8000`:
+
+- `/health`: `{"status":"degraded","model_loaded":false,"version":"1.0.0"}`
+- `/model-info`: reported `model_loaded: false`
+
+The Next.js route handlers responded on `127.0.0.1:3000`:
+
+- `/api/health`: returned the degraded backend state.
+- `/api/model-info`: returned `model_loaded: false`.

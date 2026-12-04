@@ -55,3 +55,52 @@ export type ApiError = {
   message: string;
   detail?: unknown;
 };
+
+export type AgentSource = {
+  title: string;
+  publisher: string;
+  url: string;
+  category: string;
+};
+
+export type AgentChatRequest = {
+  message: string;
+  conversation_id?: string;
+  language?: string;
+};
+
+export type AgentChatResponse = {
+  answer: string;
+  intent: string;
+  sources: AgentSource[];
+  safety_notice: string;
+  emergency_flag: boolean;
+  agent_status: "available" | "limited" | "unavailable";
+};
+
+export type AgentHealthResponse = {
+  agent_status: "available" | "limited" | "unavailable";
+  model_available: boolean;
+  retrieval_available: boolean;
+  configured_provider: string;
+  answer_mode: string;
+};
+
+export type MedicineInfoRequest = {
+  medicine_name: string;
+  country?: string;
+};
+
+export type MedicineInfoResponse = {
+  generic_name: string;
+  category: string;
+  general_uses: string[];
+  mechanism: string;
+  common_side_effects: string[];
+  precautions: string[];
+  interactions: string[];
+  prescription_status: string;
+  sources: AgentSource[];
+  safety_notice: string;
+  status: "available" | "unsupported";
+};
